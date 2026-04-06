@@ -1,11 +1,3 @@
-The GitHub README preview issue is likely caused by the code blocks inside the main code block conflicting. Here's the fixed version with the inner blocks separated:
-
----
-
-Copy everything below this line into your `README.md`:
-
----
-
 # ♚ CHESSALGO — Explainable AI Chess Variant Engine
 
 > Play chess against a mathematical AI engine powered by **Minimax** and **Alpha-Beta Pruning**, then watch *exactly* why it made every decision through an interactive visual node tree.
