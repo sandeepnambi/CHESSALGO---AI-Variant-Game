@@ -1,4 +1,5 @@
 # app.py
+import os
 from flask import Flask, render_template, request, jsonify
 from game_logic import GameState
 from ai import get_random_move, get_minimax_move, get_alphabeta_move
@@ -9,6 +10,7 @@ app = Flask(__name__)
 def index():
     return render_template('index.html')
 
+
 @app.route('/get_ai_move', methods=['POST'])
 def get_ai_move():
     """
@@ -17,11 +19,11 @@ def get_ai_move():
     data = request.json
     state_data = data.get('state')
     level = data.get('level', 'Easy')
-    
-    # Restore game state from the frontend's JSON
+
+    # Restore game state
     state = GameState.deserialize(state_data)
-    
-    # Select AI algorithm based on level
+
+    # Select AI algorithm
     if level == 'Easy':
         move, stats = get_random_move(state)
     elif level == 'Medium':
@@ -30,11 +32,8 @@ def get_ai_move():
         move, stats = get_alphabeta_move(state, max_depth=3)
     else:
         move, stats = get_random_move(state)
-        
+
     if move:
-        # Before returning, update a dummy state to get the serialized response
-        # Actually, let's just send the move coordinates and stats back
-        # The frontend will update the board locally and decrement score or handle captures
         return jsonify({
             "success": True,
             "start": move[0],
@@ -50,8 +49,13 @@ def get_ai_move():
             }
         })
     else:
-        return jsonify({"success": False, "message": "No moves available"})
+        return jsonify({
+            "success": False,
+            "message": "No moves available"
+        })
 
-if __name__ == '__main__':
-    # Running on localhost:5000
-    app.run(debug=True, port=5000)
+
+# Important for deployment
+if __name__ == "__main__":
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host="0.0.0.0", port=port)
