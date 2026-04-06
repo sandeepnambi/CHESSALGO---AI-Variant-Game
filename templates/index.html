@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHESSALGO</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script type="text/javascript" src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+</head>
+<body>
+    <!-- Screen 1: Username Setup -->
+    <div id="screen-1" class="screen active">
+        <div class="setup-modal">
+            <h1>CHESS<span>ALGO</span></h1>
+            <p>Welcome! Please enter your name to begin.</p>
+            <div class="input-group">
+                <input type="text" id="username" placeholder="Player 1" value="Player">
+            </div>
+            <button id="next-to-rules" class="primary-btn">Next</button>
+        </div>
+    </div>
+
+    <!-- Screen 2: Rules and Difficulty Setup -->
+    <div id="screen-2" class="screen">
+        <div class="setup-modal">
+            <h2>Rules & Settings</h2>
+            <div class="rules-box">
+                <ul>
+                    <li><strong>User King (♔):</strong> 1 step in all 8 directions. (-10 pts)</li>
+                    <li><strong>User Boat (♖):</strong> Horizontal/Vertical like Rook. (-20 pts)</li>
+                    <li><strong>AI King (♚):</strong> Try to capture it for +100 pts!</li>
+                    <li><strong>Lose your King:</strong> -100 pts.</li>
+                    <li>Initial Balance: 1000 pts.</li>
+                </ul>
+            </div>
+            <div class="level-select">
+                <label>Select Algorithm Phase:</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="level" value="Easy" checked> Level 1: Random Search</label>
+                    <label><input type="radio" name="level" value="Medium"> Level 2: Minimax (Depth 2)</label>
+                    <label><input type="radio" name="level" value="Hard"> Level 3: Alpha-Beta Pruning (Depth 3)</label>
+                </div>
+            </div>
+            <div class="button-row">
+                <button id="back-to-name" class="secondary-btn">Back</button>
+                <button id="start-btn" class="primary-btn">Start Game</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Screen 3: Game Board -->
+    <div id="screen-3" class="screen main-game-screen">
+        <div class="game-container">
+            <header>
+                <div class="logo">CHESS<span>ALGO</span></div>
+                <div class="player-info">
+                    <span id="display-username">Player</span> | Score: <span id="display-score" class="highlight-score">1000</span> | <span id="display-level">Level</span>
+                </div>
+                <div class="turn-indicator" id="turn-display">USER'S TURN</div>
+            </header>
+
+            <main>
+                <div class="board-column">
+                    <div class="board-wrapper">
+                        <div id="chessboard" class="chess-table"></div>
+                    </div>
+                </div>
+
+                <aside class="sidebar">
+                    <div class="panel logs">
+                        <h3>MOVE LOGS</h3>
+                        <div id="move-log" class="log-area" style="height: 500px;"></div>
+                    </div>
+
+                    <div class="panel actions">
+                        <button id="restart-btn" class="secondary-btn">Restart System</button>
+                    </div>
+                </aside>
+            </main>
+        </div>
+    </div>
+
+    <!-- Screen 4: Post-Game Dedicated Graph Analysis -->
+    <div id="screen-4" class="screen graph-screen">
+        <header class="graph-header">
+            <h2>AI Analysis Graph Viewer (<span id="graph-level-tag">Hard</span>)</h2>
+            <div class="graph-controls">
+                <button id="btn-zoom-out" class="secondary-btn" style="padding: 5px 15px; font-weight: bold; font-size: 18px;" title="Minimize (Zoom Out)">-</button>
+                <button id="btn-zoom-in" class="secondary-btn" style="padding: 5px 15px; font-weight: bold; font-size: 18px;" title="Maximize (Zoom In)">+</button>
+                <button id="btn-zoom-fit" class="secondary-btn" style="padding: 5px 15px; font-weight: bold; font-size: 14px;" title="Original Scale (1:1)">1:1</button>
+                <button id="prev-graph-btn" class="secondary-btn" disabled>← Previous Turn</button>
+                <span id="graph-turn-indicator">Turn 1 / 1</span>
+                <button id="next-graph-btn" class="secondary-btn" disabled>Next Turn →</button>
+            </div>
+            <button id="close-graph-btn" class="primary-btn" style="padding: 10px 20px; font-size: 14px;">Back to Menu</button>
+        </header>
+
+        <div class="graph-wrapper">
+            <div id="ai-graph-viewport" class="graph-viewport">
+                <div id="ai-graph-fullscreen" class="graph-canvas"></div>
+            </div>
+            <div class="graph-details">
+                <h3>Move Context</h3>
+                <p id="graph-move-context">Waiting...</p>
+                <div id="graph-stats-summary" class="stats-box"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Over Overlay -->
+    <div id="game-over-overlay" class="overlay hidden">
+        <div class="setup-modal">
+            <h2 id="winner-tag">Winner!</h2>
+            <p id="final-stats">Score: 1000</p>
+            <div class="button-row" style="margin-top: 20px;">
+                <button id="view-graphs-btn" class="secondary-btn" style="background:#4b7399; color:white;">View AI Graphs</button>
+                <button id="over-restart-btn" class="primary-btn">Menu</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
